@@ -2,6 +2,12 @@
 
 A small web page where a sales rep types any account ID, or picks a workspace by name, and sees its rank (out of 1,200), call score (0-100), call priority band and the one-line reason. Built for Daniel Okafor's reps for the 15 December 2026 demo.
 
+## Screenshot: a paying account
+
+Design Studio (ACC-10264): rank 1 of 1,200, score 100, P1 Call now, flagged PAYING · Business.
+
+![Paying account on the dashboard](screenshot.png)
+
 ## How to open it
 
 Double-click `index.html`. It opens in your browser. No install, no server, no internet needed.
