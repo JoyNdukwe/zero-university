@@ -1,74 +1,125 @@
-# Speaker notes: Q3 2026 ranked call list
+# Speaker notes: my ranked call list
 
-Talking points for each slide. Say them in your own words; don't read them out.
+These are talking points, not a script. Say them in your own words.
 
-**1. Call the top 100 accounts first: they hold 44 of Q3's 60 buyers**
-- Say the answer first: 44 of the 60 accounts that paid are in my top 100.
-- The three numbers: 73% of buyers, about 9x better than random, 0 schools.
-- "Let me show you why this matters, then the dashboard reps use."
+---
 
-**2. Reps have 1,200 accounts but only 60 bought**
-- 1,200 flagged free workspaces, no order to them.
-- Only 60 paid. That's 5%, so a random call is a buyer 1 time in 20.
+**Slide 1. Call the top 100 accounts first: they hold 44 of Q3's 60 buyers**
+- I'll start with the answer.
+- 60 accounts paid us last quarter. 44 of them are in the top 100 of my list.
+- No schools or universities made the top 100.
+- Why it matters: reps can call the right people first instead of guessing.
 
-**3. 22 teams wrote back that they'd signed with Confluence**
-- This is what waiting costs. Confluence came up in replies from 89 accounts.
-- 22 replies said "we just signed with Confluence."
-- The best teams (20+ seats, 74% buy rate) were scattered through the pile; half sat below row 648.
-- Ranked, 59 of those 66 are now ranks 1 to 59. The other 7 asked not to be contacted.
-- Be careful: I can't prove each lost deal came from calling late. The point is that buyers had another option and we had no way to reach them first.
+**Slide 2. Reps have 1,200 accounts, but only 60 bought**
+- Reps were given 1,200 free accounts to work. There was no order to them.
+- Only 60 of them paid. That's 1 in 20.
+- So if a rep just picks an account, 19 times out of 20 it's a wasted call.
+- Why it matters: rep time is limited, so the order of the calls really matters.
 
-**4. Personal, university and K-12 sign-ups went 0 for 534**
-- Schools look busy: lots of members and student sign-ups.
-- None of the 534 paid. So they get no points and come off the call list.
+**Slide 3. 22 teams told us they had signed with Confluence**
+- I read the email replies. 89 accounts mentioned Confluence, a competitor.
+- 22 of them said, "We just signed with Confluence."
+- The best teams were hidden in the pile. Half of them were below row 648.
+- In my list, those teams are now near the very top.
+- To be honest: I can't prove each of those deals was lost because we called late. But it shows buyers had another choice, and we couldn't reach them first.
+- Why it matters: waiting gives competitors time to win the deal.
 
-**5. Small teams with 5+ pricing visits went 0 for 160**
-- Pricing visits feel like buying intent, but small teams just compare or check free limits.
-- Pricing visits only count for teams with 20+ seats.
+**Slide 4. Schools and personal emails: 0 out of 534 bought**
+- Schools look busy. They have lots of members and students.
+- But not one of the 534 school or personal-email accounts paid.
+- So I give them no points and take them off the call list.
+- Why it matters: busy is not the same as ready to buy.
 
-**6. Demo: today's 30 accounts to call**
-- Open the dashboard live if you can. Click Work queue.
-- Point out what's hidden: paying customers, do not contact, school and personal emails.
-- Type an account ID to show the lookup and its one-line reason.
+**Slide 5. Small teams visiting pricing: 0 out of 160 bought**
+- I expected people who look at the pricing page a lot to be ready to buy.
+- But small teams with 5 or more visits never bought. 0 out of 160.
+- I think they were just comparing, or checking what's free.
+- So pricing visits only count for big teams (20+ people).
+- Why it matters: a signal that sounds right can still be wrong. I checked it against real results.
 
-**7. Team size is the real signal: 74% vs 1.8%**
-- Company teams with 20+ seats: 49 of 66 bought.
-- Smaller company teams: 11 of 600. Schools and personal: 0 of 534.
+**Slide 6. The dashboard: today's 30 accounts to call**
+- This is what a rep sees. *(Show it live if you can.)*
+- The work queue shows 30 accounts to call, best first.
+- Each one has a short reason, like "53 seats, 109 weekly users."
+- It hides people who already pay, people who said don't contact me, and schools.
+- You can also type in any account to see its score and why.
+- Why it matters: a rep can open it and start calling straight away.
 
-**8. Each signal adds a fixed number of points; seats count most**
-- Walk the table top to bottom: seats 35, weekly users 20, teamspaces 15, integrations 15, pages 10, pricing 5.
-- Reply bonus on top: +25 ready to buy, +10 evaluating, +5 wrong contact. Capped at 100.
-- Use Design Studio as the example: every signal maxed out, score 100.
+**Slide 7. Team size is the best signal: 74% vs 1.8%**
+- I compared who paid against everything we know about them.
+- Company teams with 20 or more people: 49 out of 66 paid. That's 74%.
+- Smaller company teams: only 1.8% paid.
+- Why it matters: this one finding shaped my whole scoring system.
 
-**9. I labeled all 840 replies; 66 say they're ready to buy**
-- A free AI model on OpenRouter read each reply and picked one of five labels.
-- Do not contact is a separate flag (89 replies), so it always wins.
+**Slide 8. Each signal adds points, and team size counts most**
+- Every account gets up to 100 points.
+- Team size is worth the most: up to 35 points.
+- Then weekly active users (20), team spaces (15), connected apps (15), pages made (10), and pricing visits (5).
+- A good email reply adds a bonus on top. "Ready to buy" adds 25.
+- Example: Design Studio has 53 people and is very active, so it scores the full 100.
+- Why it matters: anyone can see exactly why an account is ranked where it is.
 
-**10. A buying reply lifts a good account, but can't make a one-seat account a call**
-- My favourite design choice. The reply bonus is at most 25 points.
-- Example: Company Handbook, 1 seat, said "ready to buy." It scores 28, so it's P3: send pricing by email, no rep call.
-- Rep time goes to big teams first.
+**Slide 9. I sorted all 840 email replies by how ready they are to buy**
+- I used a free AI model to read every reply.
+- It had to pick one of five labels, like "ready to buy" or "not now."
+- 66 replies said they were ready to buy.
+- If someone asked us to stop emailing, I flagged that separately so we never contact them.
+- Why it matters: replies used to just sit there. Now each one tells the rep something.
 
-**11. Every account gets a score, a tier and a one-line reason**
-- P1 call now (70+), P2 email then call (40–69), P3 nurture, P4 not ready.
-- Exclusions run before any scoring.
+**Slide 10. A good reply helps, but it can't make a tiny team a top call**
+- This was a decision I made on purpose.
+- One account had just 1 person, but they replied "ready to buy."
+- They still only scored 28 points, so they get an email with pricing, not a call.
+- Why it matters: rep calls should go to big teams, where the deals are bigger.
 
-**12. Five everyday tools; the AI labeling cost $0**
-- Claude for the rules, Claude Code for the scripts and dashboard, OpenRouter's free Nemotron model for labels, Google Docs and Sheets, GitHub.
+**Slide 11. Every account gets a score, a group and a reason**
+- P1: call now. P2: email first, then call. P3: automatic emails. P4: not ready yet.
+- I remove schools, personal emails and "don't contact me" before scoring.
+- Why it matters: reps know what to do with every account, not just the top ones.
 
-**13. 44 of 60 paying accounts made the top 100, and none are schools**
-- Say both answers plainly: 44 of 60 paying accounts. 0 universities or K-12 schools; all 100 are company domains.
-- 44% vs 5% random is nearly 9x.
+**Slide 12. The tools I used, and the AI part cost nothing**
+- Claude helped me work out the rules.
+- Claude Code helped me write the scripts and build the dashboard.
+- A free AI model on OpenRouter labeled the replies.
+- I used Google Docs and Sheets to share it, and GitHub to save everything.
+- Why it matters: you don't need expensive tools to build this.
 
-**14. Keeping the "did they buy" columns out kept the list honest**
-- Scoring with the purchase columns would look perfect but would be useless next quarter, when they're blank.
-- I used them only to grade the list.
+**Slide 13. 44 of the 60 paying accounts are in my top 100, and no schools are**
+- I checked my list against who actually paid.
+- 44 of the 60 are in the top 100.
+- Calling at random gets about 5 buyers per 100. My list gets 44. That's almost 9 times better.
+- Zero universities or schools are in the top 100. All 100 are companies.
+- Why it matters: this proves the list works.
 
-**15. 43 of 73 top-tier accounts already pay**
-- The best-looking accounts are often current customers.
-- The dashboard flags them; reps still check live billing before each call.
+**Slide 14. I kept the answers out of the score, so the test is fair**
+- My data had a column showing who paid.
+- If I used it to score, my list would look perfect. But that's cheating, because it already knows the answer.
+- And next quarter, that column will be empty.
+- So I only used it to check my list at the end.
+- Why it matters: 44 out of 100 is a real number, not a fake one.
 
-**16. Start reps on the work queue this month**
-- Before vs after: no order, 5% hit rate → work queue, 44% in the top 100.
-- Next steps: 15 Dec demo, 21 Dec first Monday queue, billing check every call, rescore monthly.
-- End with the ask: "Can we start the reps on the queue on 21 Dec?"
+**Slide 15. 43 of the top 73 accounts already pay us**
+- This surprised me. Many of the best-looking accounts are already customers.
+- Calling them to sell again wastes the call and could annoy them.
+- The dashboard marks them and hides them from the work queue.
+- Reps should still check billing before every call.
+- Why it matters: the list is only useful if we're calling new buyers.
+
+**Slide 16. Let's start reps on the work queue this month**
+- Before: no order, about 1 buyer in 20 calls.
+- After: a short daily list, and 44 buyers in the top 100.
+- Next steps: show reps the dashboard on 15 Dec. First Monday list on 21 Dec. Check billing before every call. Update the scores every month.
+- My ask: can we start reps on the work queue on 21 Dec?
+
+---
+
+**If someone asks "what was hard?" or "what would you change?"**
+
+Pick the ones that are true for you, and change the words to your own:
+
+- **Hard:** some signals that sounded smart, like pricing page visits, turned out to be wrong. I had to test each idea against who actually paid.
+- **Hard:** I wanted to use the "who paid" column, because it made the list look perfect. Keeping it out was the right call, but the list looks less amazing.
+- **Hard:** the data isn't perfect. A few teams said they signed with Confluence but later paid us anyway.
+- **I'd change:** I'd connect the list to live billing, so customers drop off by themselves.
+- **I'd change:** I'd use the newest emails and update the list every week, not every month.
+- **I'd change:** I'd track which calls turn into sales, so the points can be adjusted over time.
