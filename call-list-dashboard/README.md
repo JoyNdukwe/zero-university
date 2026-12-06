@@ -19,6 +19,8 @@ The page opens on **Work queue**: the accounts a rep should actually call, in ra
 
 The line above the table counts what was hidden, so the numbers always add up to 1,200. Today that is 30 accounts to call.
 
+![Work queue on the dashboard](screenshot-work-queue.png)
+
 ## How to open it
 
 Double-click `index.html`. It opens in your browser. No install, no server, no internet needed.
