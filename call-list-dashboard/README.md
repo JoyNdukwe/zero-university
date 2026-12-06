@@ -8,6 +8,17 @@ Design Studio (ACC-10264): rank 1 of 1,200, score 100, P1 Call now, flagged PAYI
 
 ![Paying account on the dashboard](screenshot.png)
 
+## Work queue (opens first)
+
+The page opens on **Work queue**: the accounts a rep should actually call, in rank order, numbered Call #1, #2, and so on. It keeps P1 Call now and P2 Email, then call, and hides:
+
+- accounts that already pay (`converted_to_paid` = TRUE), so no rep pitches a current customer
+- Do not contact accounts
+- school and personal-email accounts
+- P3/P4 accounts, which go to automated nurture
+
+The line above the table counts what was hidden, so the numbers always add up to 1,200. Today that is 30 accounts to call.
+
 ## How to open it
 
 Double-click `index.html`. It opens in your browser. No install, no server, no internet needed.
@@ -34,6 +45,7 @@ When it loads, the page checks every row and says at the top how many accounts i
 | 8 | "Highest school account" button | Opens the top-ranked `university` / `k12_school` account (rank 615) with its student sign-ups. |
 | 9 | "P1 Call now" button | Only P1 accounts, sorted from rank 1 down, each with score and reason. |
 | 10 | Picks a paying account | Purple "Already a paying customer" banner plus a PAYING tag. |
+| Extra | Opens the page | Work queue: who to call next, with paying and Do not contact accounts hidden. |
 
 ## Bands
 

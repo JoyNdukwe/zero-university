@@ -65,12 +65,12 @@
   </section>
 
   <section class="panel">
-    <h2>Browse the list</h2>
+    <h2>Who to call next</h2>
     <div class="row" id="filters"></div>
     <div class="count" id="count"></div>
     <div class="tablewrap">
       <table>
-        <thead><tr><th>Rank</th><th>Score</th><th>Band</th><th>Account</th><th>Workspace</th><th>Type</th><th>Reason</th></tr></thead>
+        <thead><tr><th>Call #</th><th>Rank</th><th>Score</th><th>Band</th><th>Account</th><th>Workspace</th><th>Type</th><th>Reason</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
@@ -172,7 +172,13 @@ pick.onchange = () => { if (pick.value) { idBox.value = pick.value; lookup(pick.
 // ---------- Table with filters ----------
 const bands = [...new Set(list.map(r => r.call_priority))]
   .sort((a, b) => list.find(r => r.call_priority === a).rank - list.find(r => r.call_priority === b).rank);
+// Work queue: who a rep should actually call, in rank order.
+// Keeps the rep-called bands (P1 Call now, P2 Email, then call) and hides
+// accounts that already pay. Do not contact, school and personal-email
+// accounts are never in P1/P2, and P3/P4 go to automated nurture.
+const inQueue = r => /^P[12]\b/.test(r.call_priority) && !r.paying;
 const filters = [
+  { label: "Work queue", test: inQueue, queue: true },
   { label: `All ${total.toLocaleString()}`, test: () => true },
   ...bands.map(b => ({ label: b, test: r => r.call_priority === b })),
   { label: "Already paying", test: r => r.paying },
@@ -191,11 +197,20 @@ fbox.firstChild.classList.add("on");
 function render() {
   let rows = list.filter(current.test);       // list is already sorted by rank
   if (current.top1) { rows = rows.slice(0, 1); if (rows[0]) showAccount(rows[0]); }
-  document.getElementById("count").textContent =
-    `${rows.length.toLocaleString()} account${rows.length === 1 ? "" : "s"} · sorted by rank (1 = call first). Click a row to open it.`;
-  document.getElementById("rows").innerHTML = rows.map(r => `
+  let note = `${rows.length.toLocaleString()} account${rows.length === 1 ? "" : "s"} · sorted by rank (1 = call first). Click a row to open it.`;
+  if (current.queue) {
+    const n = t => list.filter(t).length;
+    const rep = r => /^P[12]\b/.test(r.call_priority);
+    note = `Work queue: ${rows.length} accounts to call, from rank ${rows[0] ? rows[0].rank : "-"} down. ` +
+      `Hidden: ${n(r => rep(r) && r.paying)} P1/P2 accounts that already pay, ` +
+      `${n(r => r.call_priority === "Do not contact")} Do not contact, ` +
+      `${n(r => r.call_priority === "Education" || r.call_priority === "Personal email")} school or personal email, ` +
+      `${n(r => /^P[34]\b/.test(r.call_priority))} on automated nurture (P3/P4). Click a row to open it.`;
+  }
+  document.getElementById("count").textContent = note;
+  document.getElementById("rows").innerHTML = rows.map((r, i) => `
     <tr data-id="${esc(r.account_id)}">
-      <td class="num">${r.rank}</td><td class="num">${r.call_score}</td><td>${bandTag(r.call_priority)}${paidTag(r)}</td>
+      <td class="num">${current.queue ? `<b>${i + 1}</b>` : ""}</td><td class="num">${r.rank}</td><td class="num">${r.call_score}</td><td>${bandTag(r.call_priority)}${paidTag(r)}</td>
       <td>${esc(r.account_id)}</td><td>${esc(r.workspace_name)}</td><td>${esc(r.domain_type)}</td><td>${esc(r.reason)}</td>
     </tr>`).join("");
 }
