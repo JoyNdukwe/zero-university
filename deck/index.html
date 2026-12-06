@@ -46,6 +46,7 @@ h1.big { font-size: 54px; }
 .dot.on { background: var(--accent); }
 table { border-collapse: collapse; width: 100%; font-size: 17px; }
 td, th { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tight td, .tight th { padding: 8px 12px; }
 th { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
 .pill { white-space: nowrap; display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: 15px; font-weight: 600; }
 .p1 { background: #127a4d; color: #fff; } .p2 { background: #3d8bd4; color: #fff; } .p3 { background: #e9b949; color: #3a2a00; } .p4 { background: #c5ccd3; color: #2a3138; }
@@ -65,7 +66,7 @@ th { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: v
   <div style="display:flex; gap:56px; margin-top:52px;">
     <div><div class="num green">73%</div><div class="numlab">of all Q3 buyers sit<br>in the top 100</div></div>
     <div><div class="num">~9x</div><div class="numlab">better hit rate than<br>calling at random</div></div>
-    <div><div class="num">30</div><div class="numlab">accounts in today's<br>work queue</div></div>
+    <div><div class="num">0</div><div class="numlab">universities or schools<br>in the top 100</div></div>
   </div>
   <div class="foot"><span>Joy · Zero University GTM Engineering Lab</span><span>1</span></div>
 </section>
@@ -88,6 +89,29 @@ th { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: v
   <div class="foot"><span>Source: q3_workspaces_scored.csv</span><span>2</span></div>
 </section>
 
+
+<!-- COST OF WAITING -->
+<section class="slide">
+  <div class="eyebrow">The problem · what waiting costs</div>
+  <h1>While ready teams sat in an unranked pile, 22 of them wrote back that they'd signed with Confluence</h1>
+  <div class="body">
+    <div class="col" style="justify-content:center;">
+      <div class="card"><h3>The best teams were buried</h3><p>66 company teams have 20+ seats, and 74% of them bought. In the unranked list they were spread across all 1,200 rows: half sat below row 648.</p></div>
+      <div class="card" style="background:var(--accent-soft);"><h3>Ranked, they come first</h3><p style="color:var(--ink);">59 of the 66 are now ranks 1 to 59. The other 7 asked not to be contacted.</p></div>
+    </div>
+    <div class="col" style="flex:1.15; justify-content:center;">
+      <table>
+        <tr><th>Q3 replies that named Confluence</th><th>Replies</th></tr>
+        <tr><td><b class="red">"We just signed with Confluence for the whole company"</b></td><td><b class="red">22</b></td></tr>
+        <tr><td>Comparing Notion to Confluence, or asking how to move off it</td><td><b>55</b></td></tr>
+        <tr><td>Comparing our quote to Confluence's</td><td><b>14</b></td></tr>
+      </table>
+      <p class="note" style="margin-top:6px;">Confluence was in the room for 89 accounts. A team comparing quotes can sign with whoever answers first, and none of the 14 quote-comparers paid us in Q3.</p>
+    </div>
+  </div>
+  <div class="foot"><span>reply_intent_labels.csv · 840 Q3 replies</span><span>3</span></div>
+</section>
+
 <!-- 3 PROBLEM: SIGN-UP TYPE -->
 <section class="slide">
   <div class="eyebrow">The problem</div>
@@ -104,7 +128,7 @@ th { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: v
       <div class="card"><h3>So</h3><p>Student sign-ups earn 0 points, and non-company workspaces are removed before scoring.</p></div>
     </div>
   </div>
-  <div class="foot"><span>Buyers by domain type, Q3 2026</span><span>3</span></div>
+  <div class="foot"><span>Buyers by domain type, Q3 2026</span><span>4</span></div>
 </section>
 
 <!-- 4 PROBLEM: PRICING VISITS -->
@@ -122,7 +146,7 @@ th { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: v
       <div class="card"><h3>So</h3><p>Pricing visits earn points only for teams with 20+ seats.</p></div>
     </div>
   </div>
-  <div class="foot"><span>Company-domain workspaces, Q3 2026</span><span>4</span></div>
+  <div class="foot"><span>Company-domain workspaces, Q3 2026</span><span>5</span></div>
 </section>
 
 <!-- 5 DEMO -->
@@ -137,7 +161,7 @@ th { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: v
       <div class="card"><h3>Look up any account</h3><p>Type an ID and see its rank, score, tier and why.</p></div>
     </div>
   </div>
-  <div class="foot"><span>Call list dashboard · github.com/JoyNdukwe/zero-university</span><span>5</span></div>
+  <div class="foot"><span>Call list dashboard · github.com/JoyNdukwe/zero-university</span><span>6</span></div>
 </section>
 
 <!-- 6 INSIGHT: TEAM SIZE -->
@@ -151,12 +175,37 @@ th { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: v
       <div class="bar-row"><div class="bar-label">School or personal email<small>0 of 534 bought</small></div><div class="track"><div class="fill" style="width:0%"></div></div><div class="bar-val red">0%</div></div>
     </div>
     <div class="col" style="flex:0 0 360px; justify-content:center;">
-      <div class="card"><h3>Points out of 100</h3>
-        <p style="line-height:1.9;">Seats on the company domain: up to 35<br>Weekly active users: up to 20<br>Teamspaces: up to 15<br>Integrations: up to 15<br>Pages created: up to 10<br>Pricing visits (20+ seats only): 5</p>
-      </div>
+      <div class="card"><h3>So seats count most</h3><p>Seats on the company domain are worth more points than any other signal. The next slide shows every signal.</p></div>
     </div>
   </div>
-  <div class="foot"><span>Stage 1 · Ready buyer scoring rules</span><span>6</span></div>
+  <div class="foot"><span>Stage 1 · Ready buyer scoring rules</span><span>7</span></div>
+</section>
+
+
+<!-- SIGNAL POINTS -->
+<section class="slide">
+  <div class="eyebrow">How I built it · 1. Scoring rules</div>
+  <h1>Each signal adds a fixed number of points, and seats count most: 35 of a possible 100</h1>
+  <div class="body">
+    <div class="col" style="flex:1.5;">
+      <table class="tight" style="font-size:16px;">
+        <tr><th>Signal (company domains only)</th><th>Top level</th><th>Middle level</th></tr>
+        <tr><td>Seats on the company domain</td><td><b class="green">20+ → 35</b></td><td>5–19 → 11</td></tr>
+        <tr><td>Weekly active users</td><td><b class="green">20+ → 20</b></td><td>5–19 → 4</td></tr>
+        <tr><td>Teamspaces</td><td><b class="green">5+ → 15</b></td><td>3–4 → 4</td></tr>
+        <tr><td>Integrations connected</td><td><b class="green">3+ → 15</b></td><td>—</td></tr>
+        <tr><td>Pages created, last 30 days</td><td><b class="green">300+ → 10</b></td><td>100–299 → 3</td></tr>
+        <tr><td>Pricing page visits</td><td><b class="green">5+ visits and 20+ seats → 5</b></td><td>—</td></tr>
+        <tr><td>Reply bonus</td><td><b class="green">Ready to buy +25</b></td><td>Evaluating +10 · Wrong contact +5</td></tr>
+      </table>
+      <p class="note">Total is capped at 100. Student sign-ups earn 0. School and personal emails get no points at all.</p>
+    </div>
+    <div class="col" style="flex:0 0 330px; justify-content:center;">
+      <div class="card"><h3>Example: Design Studio, rank 1</h3>
+        <p style="line-height:1.85; color:var(--ink);">53 seats: 35<br>109 weekly users: 20<br>11 teamspaces: 15<br>7 integrations: 15<br>390 pages: 10<br>9 pricing visits: 5<br><b>Score: 100</b></p></div>
+    </div>
+  </div>
+  <div class="foot"><span>rank.py · points per signal</span><span>8</span></div>
 </section>
 
 <!-- 7 REPLY LABELS -->
@@ -176,7 +225,7 @@ th { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: v
       <div class="card"><h3>Do not contact, kept separate</h3><p>89 replies asked us to stop. That flag removes the account from the list, whatever its label.</p></div>
     </div>
   </div>
-  <div class="foot"><span>Stage 2 · Reply intent labels · 840 replies</span><span>7</span></div>
+  <div class="foot"><span>Stage 2 · Reply intent labels · 840 replies</span><span>9</span></div>
 </section>
 
 <!-- 8 REPLY CAN'T RESCUE -->
@@ -203,7 +252,7 @@ th { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: v
       <div class="card"><p>A one-person team wanting to buy is good news, but it is a small deal. Reps' time goes to big teams first.</p></div>
     </div>
   </div>
-  <div class="foot"><span>Stage 3 · call_score = usage points + reply bonus</span><span>8</span></div>
+  <div class="foot"><span>Stage 3 · call_score = usage points + reply bonus</span><span>10</span></div>
 </section>
 
 <!-- 9 TIERS -->
@@ -226,7 +275,7 @@ th { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: v
       <div class="card"><h3>Example reason</h3><p style="color:var(--ink);">"Call: 53 seats, 109 weekly users, 7 integrations."</p></div>
     </div>
   </div>
-  <div class="foot"><span>ranked_call_list_q3_2026.csv · 1,200 accounts</span><span>9</span></div>
+  <div class="foot"><span>ranked_call_list_q3_2026.csv · 1,200 accounts</span><span>11</span></div>
 </section>
 
 <!-- 10 TOOLS -->
@@ -240,13 +289,13 @@ th { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: v
     <div class="card" style="flex:1 1 45%;"><h3>Google Docs and Sheets</h3><p>The scoring rules doc and the ranked call list sheet that reps and managers can open.</p></div>
     <div class="card" style="flex:1 1 45%;"><h3>GitHub</h3><p>Stores the scripts, data and dashboard so anyone can rerun the list.</p></div>
   </div>
-  <div class="foot"><span>Stack</span><span>10</span></div>
+  <div class="foot"><span>Stack</span><span>12</span></div>
 </section>
 
 <!-- 11 PROOF -->
 <section class="slide">
   <div class="eyebrow">Proof</div>
-  <h1>The top 100 converts nearly 9x better than calling at random: 44% vs 5%</h1>
+  <h1>44 of the 60 paying accounts made the top 100, and not one of the 100 is a university or school</h1>
   <div class="body">
     <div class="bars" style="flex:1.4;">
       <div class="bar-row"><div class="bar-label">Top 100 of the ranked list<small>44 of 100 bought</small></div><div class="track" style="height:54px;"><div class="fill g" style="width:44%"></div></div><div class="bar-val green">44%</div></div>
@@ -254,10 +303,11 @@ th { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: v
     </div>
     <div class="col" style="flex:0 0 340px; justify-content:center;">
       <div class="card"><div class="num green">44 of 60</div><div class="numlab">Q3 buyers are in the top 100 (73%)</div></div>
-      <div class="card"><p>Top 100 mix: 58 P1, 15 P2, 27 P3. The score never saw who bought; I checked it against them afterwards.</p></div>
+      <div class="card"><div class="num">0</div><div class="numlab">universities or K-12 schools in the top 100. All 100 are company domains.</div></div>
+      <div class="card"><p>That is nearly 9x better than calling at random. The score never saw who bought; I checked afterwards.</p></div>
     </div>
   </div>
-  <div class="foot"><span>Backtest on Q3 2026 outcomes</span><span>11</span></div>
+  <div class="foot"><span>Backtest on Q3 2026 outcomes</span><span>13</span></div>
 </section>
 
 <!-- 12 LEARNING: LEAKAGE -->
@@ -274,7 +324,7 @@ th { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: v
       <div class="card"><h3>Then</h3><p>Used the outcome columns only to grade the list. That is why 44 of 100 is a fair number.</p></div>
     </div>
   </div>
-  <div class="foot"><span>Data leakage</span><span>12</span></div>
+  <div class="foot"><span>Data leakage</span><span>14</span></div>
 </section>
 
 <!-- 13 LEARNING: CUSTOMERS -->
@@ -289,7 +339,7 @@ th { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: v
       <div class="card"><p>The dashboard flags them and the work queue hides them. Live billing must confirm before each call.</p></div>
     </div>
   </div>
-  <div class="foot"><span>Account lookup · paying banner</span><span>13</span></div>
+  <div class="foot"><span>Account lookup · paying banner</span><span>15</span></div>
 </section>
 
 <!-- 14 BEFORE / AFTER + NEXT STEPS -->
@@ -313,7 +363,7 @@ th { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: v
       <div class="card"><h3>Monthly · Rescore</h3><p>Rerun the scripts on fresh usage and replies.</p></div>
     </div>
   </div>
-  <div class="foot"><span>Next steps</span><span>14</span></div>
+  <div class="foot"><span>Next steps</span><span>16</span></div>
 </section>
 
 <script>
