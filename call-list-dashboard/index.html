@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call List Dashboard · Q3 2026</title>
+<style>
+  :root { --ink:#1d2330; --muted:#5d6676; --line:#dfe3ea; --bg:#f6f7f9; --card:#fff;
+          --p1:#0f7b47; --p2:#9a6400; --p3:#3b5bab; --p4:#6b7280; --stop:#b42318; --paid:#6d28d9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:var(--card); border-bottom:1px solid var(--line); padding:18px 28px; }
+  header h1 { margin:0; font-size:20px; }
+  header p { margin:4px 0 0; color:var(--muted); font-size:13px; }
+  main { max-width:1180px; margin:0 auto; padding:22px 28px 60px; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin-bottom:18px; }
+  .panel h2 { margin:0 0 12px; font-size:15px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  input, select, button { font:inherit; padding:9px 12px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); }
+  input#idBox { width:220px; }
+  select#namePick { min-width:320px; max-width:100%; }
+  button { cursor:pointer; background:#eef1f6; }
+  button:hover { background:#e2e7ef; }
+  button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .result { margin-top:16px; }
+  .card { border:1px solid var(--line); border-radius:10px; padding:16px 18px; display:grid; grid-template-columns:repeat(3, max-content) 1fr; gap:6px 28px; align-items:baseline; }
+  .card .big { font-size:28px; font-weight:700; }
+  .card .lbl { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  .card .name { grid-column:1 / -1; font-size:17px; font-weight:600; }
+  .card .reason { grid-column:1 / -1; font-size:16px; padding-top:8px; border-top:1px dashed var(--line); margin-top:4px; }
+  .msg { padding:14px 16px; border-radius:10px; background:#fff4e5; border:1px solid #f5c98a; }
+  .msg.err { background:#fdecea; border-color:#f2a7a0; }
+  .band { display:inline-block; padding:2px 9px; border-radius:999px; font-size:13px; font-weight:600; color:#fff; white-space:nowrap; }
+  .paid { display:inline-block; padding:2px 9px; border-radius:999px; font-size:13px; font-weight:700; background:var(--paid); color:#fff; white-space:nowrap; }
+  .paidbanner { grid-column:1 / -1; background:#f3edff; border:1px solid #d6c6ff; color:var(--paid); font-weight:700; padding:8px 12px; border-radius:8px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; position:sticky; top:0; background:var(--card); }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  tbody tr { cursor:pointer; }
+  tbody tr:hover { background:#f3f6fb; }
+  .tablewrap { max-height:560px; overflow:auto; border:1px solid var(--line); border-radius:8px; }
+  .count { color:var(--muted); font-size:13px; margin:10px 0 8px; }
+  .check { font-size:13px; color:var(--muted); }
+  .check.bad { color:var(--stop); font-weight:600; }
+  code { background:#eef1f6; padding:1px 5px; border-radius:4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Call List Dashboard</h1>
+  <p>Q3 2026 ranked call list. Every number below is read from <code>data/ranked_call_list_q3_2026.csv</code>; nothing is typed in by hand. <span id="loadCheck" class="check"></span></p>
+</header>
+<main>
+
+  <section class="panel">
+    <h2>Look up an account</h2>
+    <div class="row">
+      <input id="idBox" placeholder="Type an ID, e.g. ACC-10001" autocomplete="off">
+      <button id="idGo">Look up</button>
+      <span style="color:var(--muted)">or</span>
+      <select id="namePick"><option value="">Pick by workspace name…</option></select>
+    </div>
+    <div id="result" class="result"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Browse the list</h2>
+    <div class="row" id="filters"></div>
+    <div class="count" id="count"></div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Rank</th><th>Score</th><th>Band</th><th>Account</th><th>Workspace</th><th>Type</th><th>Reason</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+<script src="data.js"></script>
+<script>
+// ---------- CSV reading (handles quoted fields with commas) ----------
+function parseCSV(text) {
+  const rows = []; let row = [], field = "", inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (inQ) {
+      if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (c === '"') inQ = false;
+      else field += c;
+    } else if (c === '"') inQ = true;
+    else if (c === ",") { row.push(field); field = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      row.push(field); rows.push(row); row = []; field = "";
+    } else field += c;
+  }
+  if (field !== "" || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift();
+  return rows.filter(r => r.length === head.length).map(r => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+
+const list = parseCSV(window.CALL_LIST_CSV).map(r => ({ ...r, rank: Number(r.rank), call_score: Number(r.call_score) }));
+list.sort((a, b) => a.rank - b.rank);
+const total = list.length;
+
+// Paying accounts and student sign-ups come from the original Q3 file.
+const q3 = Object.fromEntries(parseCSV(window.Q3_CSV).map(r => [r.account_id.trim().toUpperCase(), r]));
+for (const r of list) {
+  const src = q3[r.account_id.trim().toUpperCase()] || {};
+  r.paying = String(src.converted_to_paid).toLowerCase() === "true";
+  r.paid_plan = src.converted_plan || "";
+  r.student_signups = src.student_signups || "";
+}
+const byId = Object.fromEntries(list.map(r => [r.account_id.trim().toUpperCase(), r]));
+const isSchool = r => r.domain_type === "university" || r.domain_type === "k12_school";
+
+// ---------- Safety check: no blank reasons or scores ----------
+const blanks = list.filter(r => !String(r.reason || "").trim() || r.call_score === "" || Number.isNaN(r.call_score));
+const payingCount = list.filter(r => r.paying).length;
+const chk = document.getElementById("loadCheck");
+chk.textContent = blanks.length
+  ? `Warning: ${blanks.length} account(s) have a blank score or reason.`
+  : `${total.toLocaleString()} accounts loaded · ${payingCount} already paying · no blank scores or reasons.`;
+if (blanks.length) chk.classList.add("bad");
+
+// ---------- Band colours (bands come from the data, not typed here) ----------
+const colourFor = band =>
+  /^P1/.test(band) ? "var(--p1)" : /^P2/.test(band) ? "var(--p2)" : /^P3/.test(band) ? "var(--p3)" :
+  /Do not contact/i.test(band) ? "var(--stop)" : "var(--p4)";
+const bandTag = band => `<span class="band" style="background:${colourFor(band)}">${esc(band)}</span>`;
+const paidTag = r => r.paying ? ` <span class="paid">PAYING${r.paid_plan ? " · " + esc(r.paid_plan) : ""}</span>` : "";
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c])); }
+
+// ---------- Single account card ----------
+const result = document.getElementById("result");
+function showAccount(r) {
+  result.innerHTML = `
+    <div class="card">
+      ${r.paying ? `<div class="paidbanner">Already a paying customer${r.paid_plan ? " (" + esc(r.paid_plan) + " plan)" : ""}. Do not pitch as a new sale.</div>` : ""}
+      <div class="name">${esc(r.workspace_name)} · ${esc(r.account_id)} <span style="color:var(--muted);font-weight:400">(${esc(r.company_domain)}, owner ${esc(r.rep_owner)})</span></div>
+      <div><div class="lbl">Rank</div><div class="big">${r.rank.toLocaleString()} <span style="font-size:15px;color:var(--muted);font-weight:400">of ${total.toLocaleString()}</span></div></div>
+      <div><div class="lbl">Score</div><div class="big">${r.call_score} <span style="font-size:15px;color:var(--muted);font-weight:400">/ 100</span></div></div>
+      <div><div class="lbl">Call priority</div><div style="padding-top:8px">${bandTag(r.call_priority)}${paidTag(r)}</div></div>
+      <div>${isSchool(r) && r.student_signups ? `<div class="lbl">Student sign-ups</div><div class="big">${esc(r.student_signups)}</div>` : ""}</div>
+      <div class="reason"><span class="lbl">Reason</span><br>${esc(r.reason)}</div>
+    </div>`;
+}
+function showMessage(html, err) { result.innerHTML = `<div class="msg${err ? " err" : ""}">${html}</div>`; }
+
+// Look up by ID: ignore spaces and upper/lower case.
+function lookup(raw) {
+  const id = String(raw || "").replace(/\s+/g, "").toUpperCase();
+  if (!id) return showMessage("Type an account ID first, for example <code>ACC-10001</code>.");
+  const r = byId[id];
+  if (r) return showAccount(r);
+  const looksRight = /^ACC-\d{5}$/.test(id);
+  showMessage(`<b>${esc(id)} is not in this list.</b> ${looksRight
+    ? `The Q3 2026 call list has ${total.toLocaleString()} accounts and this one is not among them, so it has no rank or score yet. It may have been flagged after the list was built. Do not guess a score.`
+    : `Account IDs look like <code>ACC-10001</code>.`}`, true);
+}
+const idBox = document.getElementById("idBox");
+document.getElementById("idGo").onclick = () => lookup(idBox.value);
+idBox.addEventListener("keydown", e => { if (e.key === "Enter") lookup(idBox.value); });
+
+// Pick by workspace name (names repeat, so the ID is shown too).
+const pick = document.getElementById("namePick");
+[...list].sort((a, b) => a.workspace_name.localeCompare(b.workspace_name) || a.account_id.localeCompare(b.account_id))
+  .forEach(r => pick.add(new Option(`${r.workspace_name} · ${r.account_id}${r.paying ? " · paying" : ""}`, r.account_id)));
+pick.onchange = () => { if (pick.value) { idBox.value = pick.value; lookup(pick.value); } };
+
+// ---------- Table with filters ----------
+const bands = [...new Set(list.map(r => r.call_priority))]
+  .sort((a, b) => list.find(r => r.call_priority === a).rank - list.find(r => r.call_priority === b).rank);
+const filters = [
+  { label: `All ${total.toLocaleString()}`, test: () => true },
+  ...bands.map(b => ({ label: b, test: r => r.call_priority === b })),
+  { label: "Already paying", test: r => r.paying },
+  { label: "Highest school account", test: isSchool, top1: true },
+];
+let current = filters[0];
+const fbox = document.getElementById("filters");
+filters.forEach(f => {
+  const b = document.createElement("button");
+  b.textContent = f.label;
+  b.onclick = () => { current = f; render(); [...fbox.children].forEach(x => x.classList.toggle("on", x === b)); };
+  fbox.appendChild(b);
+});
+fbox.firstChild.classList.add("on");
+
+function render() {
+  let rows = list.filter(current.test);       // list is already sorted by rank
+  if (current.top1) { rows = rows.slice(0, 1); if (rows[0]) showAccount(rows[0]); }
+  document.getElementById("count").textContent =
+    `${rows.length.toLocaleString()} account${rows.length === 1 ? "" : "s"} · sorted by rank (1 = call first). Click a row to open it.`;
+  document.getElementById("rows").innerHTML = rows.map(r => `
+    <tr data-id="${esc(r.account_id)}">
+      <td class="num">${r.rank}</td><td class="num">${r.call_score}</td><td>${bandTag(r.call_priority)}${paidTag(r)}</td>
+      <td>${esc(r.account_id)}</td><td>${esc(r.workspace_name)}</td><td>${esc(r.domain_type)}</td><td>${esc(r.reason)}</td>
+    </tr>`).join("");
+}
+document.getElementById("rows").onclick = e => {
+  const tr = e.target.closest("tr"); if (!tr) return;
+  idBox.value = tr.dataset.id; lookup(tr.dataset.id); window.scrollTo({ top: 0, behavior: "smooth" });
+};
+render();
+</script>
+</body>
+</html>
