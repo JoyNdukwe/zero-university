@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Call the right accounts first: Q3 2026 ranked call list</title>
+<style>
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink: #16202a; --muted: #5b6672; --line: #e3e7ec; --soft: #f4f6f8;
+  --accent: #0f6b4f; --accent-soft: #e4f2ec; --warn: #b4441c; --warn-soft: #fbece5;
+}
+html, body { background: #d9dde2; }
+body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.slide { width: 1280px; height: 720px; background: #fff; position: relative; overflow: hidden; margin: 24px auto; padding: 56px 72px 64px; display: flex; flex-direction: column; page-break-after: always; break-after: page; }
+@media print { html, body { background: #fff; } .slide { margin: 0; } }
+.eyebrow { font-size: 15px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+h1 { font-size: 40px; line-height: 1.18; font-weight: 700; letter-spacing: -0.01em; max-width: 1100px; }
+h1.big { font-size: 54px; }
+.sub { font-size: 21px; color: var(--muted); margin-top: 16px; line-height: 1.45; max-width: 1050px; }
+.body { flex: 1; display: flex; gap: 40px; margin-top: 36px; min-height: 0; }
+.foot { position: absolute; left: 72px; right: 72px; bottom: 26px; display: flex; justify-content: space-between; font-size: 13px; color: #98a1ab; }
+.col { flex: 1; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.card { background: var(--soft); border-radius: 14px; padding: 22px 26px; }
+.card h3 { font-size: 20px; margin-bottom: 6px; }
+.card p { font-size: 17px; color: var(--muted); line-height: 1.45; }
+.num { font-size: 64px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+.numlab { font-size: 17px; color: var(--muted); margin-top: 8px; line-height: 1.4; }
+.green { color: var(--accent); } .red { color: var(--warn); }
+.shot { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 6px 24px rgba(20,30,40,.10); }
+.shot img { display: block; width: 100%; }
+.note { font-size: 16px; color: var(--muted); line-height: 1.45; }
+/* bar rows */
+.bars { display: flex; flex-direction: column; gap: 22px; justify-content: center; flex: 1; }
+.bar-row { display: grid; grid-template-columns: 330px 1fr 130px; align-items: center; gap: 18px; }
+.bar-label { font-size: 18px; line-height: 1.3; }
+.bar-label small { display: block; color: var(--muted); font-size: 15px; }
+.track { height: 34px; background: var(--soft); border-radius: 6px; overflow: hidden; }
+.fill { height: 100%; border-radius: 6px; background: #b8c1ca; }
+.fill.g { background: var(--accent); }
+.bar-val { font-size: 26px; font-weight: 700; }
+.bar-val small { display: block; font-size: 14px; color: var(--muted); font-weight: 400; }
+/* dots */
+.dots { display: grid; grid-template-columns: repeat(20, 1fr); gap: 7px; }
+.dot { aspect-ratio: 1; border-radius: 50%; background: #d3d9df; }
+.dot.on { background: var(--accent); }
+table { border-collapse: collapse; width: 100%; font-size: 17px; }
+td, th { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.pill { white-space: nowrap; display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: 15px; font-weight: 600; }
+.p1 { background: #127a4d; color: #fff; } .p2 { background: #3d8bd4; color: #fff; } .p3 { background: #e9b949; color: #3a2a00; } .p4 { background: #c5ccd3; color: #2a3138; }
+.chip { display: inline-block; background: var(--soft); border-radius: 8px; padding: 6px 12px; font-size: 16px; margin: 0 6px 6px 0; }
+.title-slide { justify-content: center; }
+.kicker-line { width: 64px; height: 5px; background: var(--accent); border-radius: 3px; margin-bottom: 28px; }
+</style>
+</head>
+<body>
+
+<!-- 1 PUNCHLINE -->
+<section class="slide title-slide">
+  <div class="kicker-line"></div>
+  <div class="eyebrow">Q3 2026 ranked call list · for Lauren</div>
+  <h1 class="big">Call the top 100 accounts first: they hold 44 of Q3's 60 buyers</h1>
+  <p class="sub">I scored 1,200 free workspaces, labeled every email reply by buying intent, and gave reps a dashboard that says who to call today.</p>
+  <div style="display:flex; gap:56px; margin-top:52px;">
+    <div><div class="num green">73%</div><div class="numlab">of all Q3 buyers sit<br>in the top 100</div></div>
+    <div><div class="num">~9x</div><div class="numlab">better hit rate than<br>calling at random</div></div>
+    <div><div class="num">30</div><div class="numlab">accounts in today's<br>work queue</div></div>
+  </div>
+  <div class="foot"><span>Joy · Zero University GTM Engineering Lab</span><span>1</span></div>
+</section>
+
+<!-- 2 PROBLEM -->
+<section class="slide">
+  <div class="eyebrow">The problem</div>
+  <h1>Reps have 1,200 accounts but only 60 bought, so a random call reaches a buyer 1 time in 20</h1>
+  <div class="body">
+    <div class="col" style="flex:1.4; justify-content:center;">
+      <div class="dots" id="dots"></div>
+      <div class="note" style="margin-top:6px;">Each dot is 6 accounts. <span class="green" style="font-weight:600;">Green = bought in Q3.</span></div>
+    </div>
+    <div class="col" style="justify-content:center;">
+      <div class="card"><div class="num">1,200</div><div class="numlab">free workspaces flagged for reps in Q3</div></div>
+      <div class="card"><div class="num green">60</div><div class="numlab">became paying customers (5%)</div></div>
+      <div class="card"><p>With no ranking, reps can't tell who to call first, so about 19 of every 20 calls reach someone who won't buy.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Source: q3_workspaces_scored.csv</span><span>2</span></div>
+</section>
+
+<!-- 3 PROBLEM: SIGN-UP TYPE -->
+<section class="slide">
+  <div class="eyebrow">The problem</div>
+  <h1>The obvious signals mislead: personal, university and K-12 sign-ups went 0 for 534</h1>
+  <div class="body">
+    <div class="bars">
+      <div class="bar-row"><div class="bar-label">Company email domain<small>666 workspaces</small></div><div class="track"><div class="fill g" style="width:100%"></div></div><div class="bar-val green">60<small>bought</small></div></div>
+      <div class="bar-row"><div class="bar-label">Personal email<small>307 workspaces</small></div><div class="track"><div class="fill" style="width:0.6%"></div></div><div class="bar-val red">0<small>bought</small></div></div>
+      <div class="bar-row"><div class="bar-label">University<small>147 workspaces</small></div><div class="track"><div class="fill" style="width:0.6%"></div></div><div class="bar-val red">0<small>bought</small></div></div>
+      <div class="bar-row"><div class="bar-label">K-12 school<small>80 workspaces</small></div><div class="track"><div class="fill" style="width:0.6%"></div></div><div class="bar-val red">0<small>bought</small></div></div>
+    </div>
+    <div class="col" style="flex:0 0 330px; justify-content:center;">
+      <div class="card"><h3>Why it fools us</h3><p>Schools and students sign up in big numbers and look busy. Lots of members and student sign-ups feel like a hot lead. None of them paid.</p></div>
+      <div class="card"><h3>So</h3><p>Student sign-ups earn 0 points, and non-company workspaces are removed before scoring.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Buyers by domain type, Q3 2026</span><span>3</span></div>
+</section>
+
+<!-- 4 PROBLEM: PRICING VISITS -->
+<section class="slide">
+  <div class="eyebrow">The problem</div>
+  <h1>Even pricing page visits fool us: small teams with 5+ visits went 0 for 160</h1>
+  <div class="body">
+    <div class="col" style="justify-content:center;">
+      <div class="card" style="padding:34px;"><div class="num red">0 of 160</div><div class="numlab">company teams under 20 seats with 5+ pricing page visits bought</div></div>
+      <div class="card" style="padding:34px;"><div class="num green">74%</div><div class="numlab">of company teams with 20+ seats bought, with or without pricing visits</div></div>
+    </div>
+    <div class="col" style="justify-content:center;">
+      <div class="card"><h3>What it looks like</h3><p>A small team checks pricing again and again. It reads like buying intent, so a rep would call them first.</p></div>
+      <div class="card"><h3>What's really happening</h3><p>They are comparing, or checking the free limits. The team is too small to need a paid plan.</p></div>
+      <div class="card"><h3>So</h3><p>Pricing visits earn points only for teams with 20+ seats.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Company-domain workspaces, Q3 2026</span><span>4</span></div>
+</section>
+
+<!-- 5 DEMO -->
+<section class="slide">
+  <div class="eyebrow">Demo</div>
+  <h1>Reps open one dashboard and get today's 30 accounts to call, with customers and do-not-contact hidden</h1>
+  <div class="body" style="gap:32px;">
+    <div class="shot" style="flex:1.75; align-self:flex-start;"><img src="img/screenshot-work-queue.png" alt="Work queue view of the call list dashboard"></div>
+    <div class="col" style="justify-content:center;">
+      <div class="card"><h3>Work queue</h3><p>30 accounts to call, best first, each with a one-line reason.</p></div>
+      <div class="card"><h3>Hidden for them</h3><p>43 top accounts that already pay, 88 do not contact, 498 school or personal emails.</p></div>
+      <div class="card"><h3>Look up any account</h3><p>Type an ID and see its rank, score, tier and why.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Call list dashboard · github.com/JoyNdukwe/zero-university</span><span>5</span></div>
+</section>
+
+<!-- 6 INSIGHT: TEAM SIZE -->
+<section class="slide">
+  <div class="eyebrow">How I built it · 1. Scoring rules</div>
+  <h1>Team size is the real signal: company teams with 20+ seats bought at 74%, smaller ones at 1.8%</h1>
+  <div class="body">
+    <div class="bars" style="flex:1.3;">
+      <div class="bar-row"><div class="bar-label">Company team, 20+ seats<small>49 of 66 bought</small></div><div class="track"><div class="fill g" style="width:74%"></div></div><div class="bar-val green">74%</div></div>
+      <div class="bar-row"><div class="bar-label">Company team, under 20 seats<small>11 of 600 bought</small></div><div class="track"><div class="fill" style="width:1.8%"></div></div><div class="bar-val">1.8%</div></div>
+      <div class="bar-row"><div class="bar-label">School or personal email<small>0 of 534 bought</small></div><div class="track"><div class="fill" style="width:0%"></div></div><div class="bar-val red">0%</div></div>
+    </div>
+    <div class="col" style="flex:0 0 360px; justify-content:center;">
+      <div class="card"><h3>Points out of 100</h3>
+        <p style="line-height:1.9;">Seats on the company domain: up to 35<br>Weekly active users: up to 20<br>Teamspaces: up to 15<br>Integrations: up to 15<br>Pages created: up to 10<br>Pricing visits (20+ seats only): 5</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Stage 1 · Ready buyer scoring rules</span><span>6</span></div>
+</section>
+
+<!-- 7 REPLY LABELS -->
+<section class="slide">
+  <div class="eyebrow">How I built it · 2. Reply labels</div>
+  <h1>I labeled all 840 email replies by buying intent, and 66 say they're ready to buy</h1>
+  <div class="body">
+    <div class="bars" style="flex:1.3; gap:16px;">
+      <div class="bar-row"><div class="bar-label">Ready to buy</div><div class="track"><div class="fill g" style="width:24.4%"></div></div><div class="bar-val green">66</div></div>
+      <div class="bar-row"><div class="bar-label">Evaluating</div><div class="track"><div class="fill" style="width:73%; background:#6fb59a"></div></div><div class="bar-val">198</div></div>
+      <div class="bar-row"><div class="bar-label">Not now</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="bar-val">271</div></div>
+      <div class="bar-row"><div class="bar-label">Not interested</div><div class="track"><div class="fill" style="width:71%"></div></div><div class="bar-val">193</div></div>
+      <div class="bar-row"><div class="bar-label">Wrong contact</div><div class="track"><div class="fill" style="width:41%"></div></div><div class="bar-val">112</div></div>
+    </div>
+    <div class="col" style="flex:0 0 360px; justify-content:center;">
+      <div class="card"><h3>Five fixed labels</h3><p>A free AI model reads each reply and must pick exactly one label, so every reply lands in a bucket a rep understands.</p></div>
+      <div class="card"><h3>Do not contact, kept separate</h3><p>89 replies asked us to stop. That flag removes the account from the list, whatever its label.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Stage 2 · Reply intent labels · 840 replies</span><span>7</span></div>
+</section>
+
+<!-- 8 REPLY CAN'T RESCUE -->
+<section class="slide">
+  <div class="eyebrow">How I built it · 3. Combining the two</div>
+  <h1>A buying reply lifts a good account, but it can't turn a one-seat account into a call</h1>
+  <div class="body">
+    <div class="col" style="flex:1.3; justify-content:center;">
+      <table>
+        <tr><th>Reply label</th><th>Bonus points</th></tr>
+        <tr><td>Ready to buy</td><td><b class="green">+25</b></td></tr>
+        <tr><td>Evaluating</td><td><b>+10</b></td></tr>
+        <tr><td>Wrong contact (find the right person)</td><td><b>+5</b></td></tr>
+        <tr><td>Not now, not interested, no reply</td><td>0</td></tr>
+      </table>
+      <p class="note" style="margin-top:8px;">The bonus is capped at 25 and usage is worth up to 100, so team size always matters most.</p>
+    </div>
+    <div class="col" style="justify-content:center;">
+      <div class="card" style="background:var(--warn-soft);">
+        <h3>Example: Company Handbook (ACC-10191)</h3>
+        <p style="color:var(--ink); line-height:1.7;">1 seat, 1 weekly user<br>Replied "ready to buy" on 8 Aug<br>Usage 3 + reply 25 = <b>28 points</b></p>
+        <p style="margin-top:12px;"><span class="pill p3">P3 Nurture</span>&nbsp; Send pricing by email, no rep call.</p>
+      </div>
+      <div class="card"><p>A one-person team wanting to buy is good news, but it is a small deal. Reps' time goes to big teams first.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Stage 3 · call_score = usage points + reply bonus</span><span>8</span></div>
+</section>
+
+<!-- 9 TIERS -->
+<section class="slide">
+  <div class="eyebrow">How I built it · 4. The ranked list</div>
+  <h1>Every account gets a score, a priority tier and a one-line reason a rep can read in seconds</h1>
+  <div class="body">
+    <div class="col" style="flex:1.4; justify-content:center;">
+      <table>
+        <tr><th>Tier</th><th>Score</th><th>What reps do</th><th>Accounts</th></tr>
+        <tr><td><span class="pill p1">P1 Call now</span></td><td>70+</td><td>Call this week</td><td><b>58</b></td></tr>
+        <tr><td><span class="pill p2">P2 Email, then call</span></td><td>40–69</td><td>Warm up by email first</td><td><b>15</b></td></tr>
+        <tr><td><span class="pill p3">P3 Nurture</span></td><td>15–39</td><td>Automated emails</td><td><b>265</b></td></tr>
+        <tr><td><span class="pill p4">P4 Not ready</span></td><td>under 15</td><td>Leave for now</td><td><b>276</b></td></tr>
+        <tr><td style="color:var(--muted)">Removed first</td><td>—</td><td style="color:var(--muted)">Do not contact, school, personal email</td><td><b>586</b></td></tr>
+      </table>
+    </div>
+    <div class="col" style="justify-content:center;">
+      <div class="card"><h3>Exclusions run first</h3><p>Do-not-contact and non-company accounts are taken out before any points are added.</p></div>
+      <div class="card"><h3>Example reason</h3><p style="color:var(--ink);">"Call: 53 seats, 109 weekly users, 7 integrations."</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>ranked_call_list_q3_2026.csv · 1,200 accounts</span><span>9</span></div>
+</section>
+
+<!-- 10 TOOLS -->
+<section class="slide">
+  <div class="eyebrow">How I built it · Tools</div>
+  <h1>Five everyday tools built the whole system, and the AI labeling cost $0</h1>
+  <div class="body" style="flex-wrap:wrap; gap:20px; align-content:center;">
+    <div class="card" style="flex:1 1 30%;"><h3>Claude</h3><p>Worked out the scoring rules from the Q3 data and checked each rule against who actually bought.</p></div>
+    <div class="card" style="flex:1 1 30%;"><h3>Claude Code</h3><p>Wrote the scripts that label replies and rank accounts, and built the dashboard.</p></div>
+    <div class="card" style="flex:1 1 30%;"><h3>OpenRouter · free Nemotron model</h3><p>Read all 840 replies and picked one of five intent labels for each.</p></div>
+    <div class="card" style="flex:1 1 45%;"><h3>Google Docs and Sheets</h3><p>The scoring rules doc and the ranked call list sheet that reps and managers can open.</p></div>
+    <div class="card" style="flex:1 1 45%;"><h3>GitHub</h3><p>Stores the scripts, data and dashboard so anyone can rerun the list.</p></div>
+  </div>
+  <div class="foot"><span>Stack</span><span>10</span></div>
+</section>
+
+<!-- 11 PROOF -->
+<section class="slide">
+  <div class="eyebrow">Proof</div>
+  <h1>The top 100 converts nearly 9x better than calling at random: 44% vs 5%</h1>
+  <div class="body">
+    <div class="bars" style="flex:1.4;">
+      <div class="bar-row"><div class="bar-label">Top 100 of the ranked list<small>44 of 100 bought</small></div><div class="track" style="height:54px;"><div class="fill g" style="width:44%"></div></div><div class="bar-val green">44%</div></div>
+      <div class="bar-row"><div class="bar-label">100 accounts picked at random<small>about 5 of 100 bought</small></div><div class="track" style="height:54px;"><div class="fill" style="width:5%"></div></div><div class="bar-val">5%</div></div>
+    </div>
+    <div class="col" style="flex:0 0 340px; justify-content:center;">
+      <div class="card"><div class="num green">44 of 60</div><div class="numlab">Q3 buyers are in the top 100 (73%)</div></div>
+      <div class="card"><p>Top 100 mix: 58 P1, 15 P2, 27 P3. The score never saw who bought; I checked it against them afterwards.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Backtest on Q3 2026 outcomes</span><span>11</span></div>
+</section>
+
+<!-- 12 LEARNING: LEAKAGE -->
+<section class="slide">
+  <div class="eyebrow">What I learned · 1</div>
+  <h1>Keeping the "did they buy" columns out of the score kept the list honest</h1>
+  <div class="body">
+    <div class="col" style="justify-content:center;">
+      <div class="card" style="background:var(--warn-soft);"><h3>The trap</h3><p style="color:var(--ink);">The data includes converted_to_paid, plan and conversion date. Scoring with them makes the list look perfect, because it already knows the answer.</p></div>
+      <div class="card"><h3>Why it fails</h3><p>Next quarter those columns are empty for every account. A score built on them would be useless the day reps need it.</p></div>
+    </div>
+    <div class="col" style="justify-content:center;">
+      <div class="card" style="background:var(--accent-soft);"><h3>What I did</h3><p style="color:var(--ink);">Scored only on things we know before a sale: seats, usage, teamspaces, integrations, pages, pricing visits and replies.</p></div>
+      <div class="card"><h3>Then</h3><p>Used the outcome columns only to grade the list. That is why 44 of 100 is a fair number.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Data leakage</span><span>12</span></div>
+</section>
+
+<!-- 13 LEARNING: CUSTOMERS -->
+<section class="slide">
+  <div class="eyebrow">What I learned · 2</div>
+  <h1>43 of the 73 top-tier accounts already pay, so reps must check billing before every call</h1>
+  <div class="body" style="gap:32px;">
+    <div class="shot" style="flex:1.75; align-self:flex-start;"><img src="img/screenshot.png" alt="Account lookup showing an already paying banner"></div>
+    <div class="col" style="justify-content:center;">
+      <div class="card"><div class="num red">43 of 73</div><div class="numlab">P1 and P2 accounts are already customers</div></div>
+      <div class="card"><p>The best-looking accounts are often the ones who bought. Pitching them a "new" plan wastes the call and annoys a customer.</p></div>
+      <div class="card"><p>The dashboard flags them and the work queue hides them. Live billing must confirm before each call.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Account lookup · paying banner</span><span>13</span></div>
+</section>
+
+<!-- 14 BEFORE / AFTER + NEXT STEPS -->
+<section class="slide">
+  <div class="eyebrow">The ask</div>
+  <h1>Start reps on the work queue this month, with a billing check before every call</h1>
+  <div class="body">
+    <div class="col">
+      <table>
+        <tr><th></th><th>Before</th><th>After</th></tr>
+        <tr><td><b>Who to call</b></td><td>No order across 1,200</td><td class="green"><b>30-account work queue</b></td></tr>
+        <tr><td><b>Hit rate</b></td><td>1 in 20 (5%)</td><td class="green"><b>44 in 100 (44%)</b></td></tr>
+        <tr><td><b>Replies</b></td><td>No intent label</td><td class="green"><b>Labeled by intent</b></td></tr>
+        <tr><td><b>Customers</b></td><td>Mixed in with prospects</td><td class="green"><b>Flagged and hidden</b></td></tr>
+      </table>
+    </div>
+    <div class="col" style="flex:0 0 420px;">
+      <div class="card"><h3>15 Dec · Demo</h3><p>Walk reps through the work queue.</p></div>
+      <div class="card"><h3>21 Dec · First Monday queue</h3><p>Reps start calling from the queue.</p></div>
+      <div class="card"><h3>Every call · Billing check</h3><p>Confirm the account isn't already a customer.</p></div>
+      <div class="card"><h3>Monthly · Rescore</h3><p>Rerun the scripts on fresh usage and replies.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Next steps</span><span>14</span></div>
+</section>
+
+<script>
+  // 200 dots, each = 6 accounts; 10 green = 60 buyers, spread out
+  const d = document.getElementById('dots');
+  const on = new Set([7, 26, 48, 63, 89, 104, 127, 141, 166, 188]);
+  for (let i = 0; i < 200; i++) { const e = document.createElement('div'); e.className = 'dot' + (on.has(i) ? ' on' : ''); d.appendChild(e); }
+</script>
+</body>
+</html>
