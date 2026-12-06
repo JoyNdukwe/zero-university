@@ -100,6 +100,12 @@ function parseCSV(text) {
   return rows.filter(r => r.length === head.length).map(r => Object.fromEntries(head.map((h, i) => [h, r[i]])));
 }
 
+if (!window.CALL_LIST_CSV || !window.Q3_CSV) {
+  document.querySelector("main").innerHTML = `<div class="msg err" style="font-size:16px"><b>The call list data did not load.</b><br>
+    This page needs the file <code>data.js</code> sitting in the same folder as <code>index.html</code>.<br>
+    If you opened this from a ZIP, close it, right-click the ZIP, choose <b>Extract All</b>, then open <code>index.html</code> from the extracted folder.</div>`;
+  throw new Error("data.js not loaded");
+}
 const list = parseCSV(window.CALL_LIST_CSV).map(r => ({ ...r, rank: Number(r.rank), call_score: Number(r.call_score) }));
 list.sort((a, b) => a.rank - b.rank);
 const total = list.length;
