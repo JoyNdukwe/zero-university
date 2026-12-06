@@ -1,6 +1,6 @@
 # 5-minute script: my ranked call list
 
-About 720 words, roughly 5 minutes at a relaxed pace. It's written to be spoken, so change any words that don't sound like you.
+About 800 words, roughly 5 to 5½ minutes at a relaxed pace. To trim, skip slide 11 and 12 lines. It's written to be spoken, so change any words that don't sound like you.
 
 ---
 
